@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LastDay India, notice period and last working day calculator</title>
+<meta name="description" content="Free notice period calculator for India. Find your last working day, leave adjustment, early-exit shortfall and buyout estimate in seconds. Nothing leaves your browser.">
+<meta property="og:title" content="LastDay India"><meta property="og:description" content="Your last working day, shortfall and buyout estimate, free.">
+<script src="https://auth.productbyronee.me/admin-check.js" defer></script>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--ok:#4ade80}
+body.light{--bg:#f8fafc;--card:#fff;--text:#0f172a;--muted:#64748b;--accent:#0284c7}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+main{max-width:880px;margin:0 auto;padding:28px 18px 60px}h1{font-size:clamp(28px,5vw,44px);margin:.2em 0}.sub{color:var(--muted);max-width:640px}
+.card{background:var(--card);border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+label{display:block;font-weight:600;margin:14px 0 6px}input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--muted);background:transparent;color:var(--text);font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+button{background:var(--accent);color:#fff;border:0;padding:13px 20px;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;margin:14px 8px 0 0}
+button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.big{font-size:clamp(24px,4vw,36px);font-weight:800;color:var(--ok)} .muted{color:var(--muted);font-size:14px}
+li{margin:6px 0} a{color:var(--accent)} @media print{button{display:none}}
+</style></head><body><main>
+<button class="ghost" id="theme" aria-label="Toggle theme">Dark / light</button>
+<h1>LastDay India</h1>
+<p class="sub">Resigning is stressful enough. Enter four dates and numbers, get your last working day, any early-exit shortfall, and a buyout estimate you can take to HR. Free, no sign-up, nothing leaves your browser.</p>
+<section class="card"><div class="grid">
+<div><label for="res">Resignation date</label><input type="date" id="res"></div>
+<div><label for="notice">Notice period (calendar days)</label><input type="number" id="notice" value="60" min="0" max="365"></div>
+<div><label for="leave">Earned leave HR agreed to adjust (days)</label><input type="number" id="leave" value="0" min="0"></div>
+<div><label for="exit">Desired early exit date (optional)</label><input type="date" id="exit"></div>
+<div><label for="gross">Monthly gross pay, for buyout estimate (₹, optional)</label><input type="number" id="gross" placeholder="e.g. 120000"></div>
+<div><label for="join">New job joining date (optional)</label><input type="date" id="join"></div>
+</div><button id="calc">Calculate my last day</button><button class="ghost" id="share">Share on WhatsApp</button><button class="ghost" onclick="window.print()">Print plan</button>
+<div id="out" aria-live="polite"></div></section>
+<section class="card"><h2>Exit checklist</h2><ul>
+<li>Get the accepted resignation and last working day in writing from HR.</li>
+<li>Confirm leave adjustment and buyout terms before you commit to a joining date.</li>
+<li>Ask when the relieving letter, experience letter and final settlement will arrive.</li>
+<li>Check PF transfer, gratuity eligibility and any bond or clawback clause.</li>
+<li>Hand over work in writing, it protects your reference.</li></ul>
+<p class="muted">Estimate only. Companies differ on whether the resignation day counts and whether leave can offset notice. Your appointment letter and HR confirmation decide. This tool is not legal or tax advice.</p></section>
+<p class="muted">Free tool. Full executive portfolio: <a href="https://productbyronee.me">productbyronee.me</a></p>
+</main><script src="src/logic.js"></script><script>
+const $=id=>document.getElementById(id);
+document.getElementById('theme').onclick=()=>document.body.classList.toggle('light');
+let lastText='';
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('calc').onclick=()=>{
+ const r=LastDayLogic.plan({resignation:$('res').value,noticeDays:$('notice').value,leaveAdjust:$('leave').value,desiredExit:$('exit').value,monthlyGross:$('gross').value,joining:$('join').value});
+ if(r.error){$('out').innerHTML='<p>'+esc(r.error)+'</p>';return;}
+ const nice=new Date(r.lastWorkingDay+'T00:00:00Z').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+ let h='<p>Your last working day</p><p class="big">'+esc(nice)+'</p>';
+ if(r.shortfallDays>0)h+='<p>Early-exit shortfall: <b>'+r.shortfallDays+' days</b>'+(r.buyout?' , estimated buyout <b>₹'+r.buyout.toLocaleString('en-IN')+'</b> (gross/30 per day)':'')+'</p>';
+ if(r.gapToJoining!==null)h+='<p>Gap to joining: <b>'+r.gapToJoining+' days</b>'+(r.gapToJoining<0?' , that overlaps your notice, negotiate one of the dates':'')+'</p>';
+ $('out').innerHTML=h; lastText='My last working day works out to '+nice+'. Calculated free with LastDay India.';
+};
+$('share').onclick=()=>{ if(!lastText)$('calc').click(); window.open('https://wa.me/?text='+encodeURIComponent(lastText),'_blank'); };
+</script></body></html>
