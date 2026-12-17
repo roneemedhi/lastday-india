@@ -2,21 +2,52 @@
 <title>LastDay India, notice period and last working day calculator</title>
 <meta name="description" content="Free notice period calculator for India. Find your last working day, leave adjustment, early-exit shortfall and buyout estimate in seconds. Nothing leaves your browser.">
 <meta property="og:title" content="LastDay India"><meta property="og:description" content="Your last working day, shortfall and buyout estimate, free.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://lastday.productbyronee.me/">
+<meta name="theme-color" content="#0f2e3d"><meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='12' width='48' height='44' rx='8' fill='%23fff7ed'/%3E%3Cpath d='M8 24h48' stroke='%23ea580c' stroke-width='7'/%3E%3Ccircle cx='32' cy='42' r='9' fill='%23f59e0b'/%3E%3C/svg%3E">
 <script src="https://auth.productbyronee.me/admin-check.js" defer></script>
 <style>
-:root{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--ok:#4ade80}
-body.light{--bg:#f8fafc;--card:#fff;--text:#0f172a;--muted:#64748b;--accent:#0284c7}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
-main{max-width:880px;margin:0 auto;padding:28px 18px 60px}h1{font-size:clamp(28px,5vw,44px);margin:.2em 0}.sub{color:var(--muted);max-width:640px}
-.card{background:var(--card);border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 8px 30px rgba(0,0,0,.18)}
-label{display:block;font-weight:600;margin:14px 0 6px}input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--muted);background:transparent;color:var(--text);font-size:16px}
+/* LastDay India — sunrise / new-chapter calendar identity (original) */
+:root{--bg:#0f2e3d;--card:#173d4f;--text:#fdf6ec;--muted:#b8cdd4;--accent:#f59e0b;--accent-ink:#3b2203;--teal:#2dd4bf;--ok:#7ee2a8;--line:#2b5568;--focus:#2dd4bf}
+body.light{--bg:#fdf3e3;--card:#fffdf7;--text:#17303c;--muted:#5d7280;--accent:#d97706;--accent-ink:#fff;--teal:#0f766e;--ok:#15803d;--line:#ecd9b8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);line-height:1.55;background:radial-gradient(900px 460px at 50% -12%,rgba(245,158,11,.38),transparent 62%),var(--bg);transition:background .3s,color .3s}
+main{max-width:920px;margin:0 auto;padding:28px 18px 64px}
+.hero{text-align:left;padding:10px 0 4px}.hero-art svg{width:100%;height:auto;display:block;border-radius:24px;box-shadow:0 20px 45px rgba(0,0,0,.22)}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:.75rem;font-weight:800;color:var(--accent)}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.6rem,7vw,4.6rem);letter-spacing:-.035em;line-height:1;margin:.18em 0}
+.sub{color:var(--muted);max-width:640px;font-size:1.08rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;margin:20px 0;box-shadow:0 14px 38px rgba(0,0,0,.16);transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+h2{font-family:Georgia,serif;letter-spacing:-.01em}
+label{display:block;font-weight:650;margin:14px 0 6px}
+input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--text);font-size:16px;font:inherit}
+input:focus{border-color:var(--teal);outline:3px solid rgba(45,212,191,.22)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
-button{background:var(--accent);color:#fff;border:0;padding:13px 20px;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;margin:14px 8px 0 0}
-button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
-.big{font-size:clamp(24px,4vw,36px);font-weight:800;color:var(--ok)} .muted{color:var(--muted);font-size:14px}
-li{margin:6px 0} a{color:var(--accent)} @media print{button{display:none}}
+button{background:linear-gradient(135deg,var(--accent),#ea580c);color:var(--accent-ink);border:0;padding:14px 22px;border-radius:999px;font-size:16px;font-weight:800;cursor:pointer;margin:16px 8px 0 0;min-height:50px;transition:transform .18s,filter .18s}
+button:hover{transform:translateY(-2px);filter:brightness(1.07)}button:active{transform:scale(.98)}
+button.ghost{background:transparent;color:var(--text);border:1.5px solid var(--line)}
+.big{font-family:Georgia,serif;font-size:clamp(1.7rem,5vw,2.6rem);font-weight:800;color:var(--ok);line-height:1.15}
+.muted{color:var(--muted);font-size:14px}li{margin:7px 0}a{color:var(--teal);font-weight:700}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{button,.hero-art{display:none}body{background:#fff;color:#000}.card{box-shadow:none}}
 </style></head><body><main>
 <button class="ghost" id="theme" aria-label="Toggle theme">Dark / light</button>
+<header class="hero"><p class="eyebrow">Notice period · India · Free</p>
+<div class="hero-art" aria-hidden="true"><svg viewBox="0 0 880 270" role="img" aria-label="Original illustration of a calendar page at sunrise with a path to a new day">
+<defs><linearGradient id="ldsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde9c8"/><stop offset="1" stop-color="#fff7ed"/></linearGradient></defs>
+<rect width="880" height="270" rx="24" fill="url(#ldsky)"/><circle cx="650" cy="150" r="58" fill="#f59e0b"/><circle cx="650" cy="150" r="82" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="3 12" opacity=".6"/>
+<path d="M0 210c150-38 300-30 450-12 170 20 300 6 430-16v88H0z" fill="#14532d"/>
+<path d="M470 252c70-26 110-44 150-70" fill="none" stroke="#fde68a" stroke-width="7" stroke-dasharray="2 16" stroke-linecap="round"/>
+<g><rect x="90" y="42" width="250" height="196" rx="18" fill="#fffdf7" stroke="#ecd9b8" stroke-width="3"/>
+<path d="M90 60a18 18 0 0 1 18-18h214a18 18 0 0 1 18 18v34H90z" fill="#ea580c"/>
+<g fill="#9a3412"><rect x="132" y="28" width="12" height="34" rx="6"/><rect x="286" y="28" width="12" height="34" rx="6"/></g>
+<g fill="#e7e5e4"><circle cx="130" cy="126" r="11"/><circle cx="172" cy="126" r="11"/><circle cx="214" cy="126" r="11"/><circle cx="256" cy="126" r="11"/><circle cx="130" cy="166" r="11"/><circle cx="172" cy="166" r="11"/><circle cx="256" cy="166" r="11"/><circle cx="298" cy="166" r="11"/><circle cx="130" cy="206" r="11"/><circle cx="214" cy="206" r="11"/><circle cx="256" cy="206" r="11"/></g>
+<circle cx="298" cy="126" r="17" fill="none" stroke="#0f766e" stroke-width="5"/><path d="M290 126l6 6 11-12" fill="none" stroke="#0f766e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="172" cy="206" r="15" fill="#f59e0b"/></g>
+<g fill="#173d4f"><path d="M770 196l14-52 14 52z"/><path d="M806 202l11-40 11 40z" opacity=".8"/></g>
+</svg></div></header>
 <h1>LastDay India</h1>
 <p class="sub">Resigning is stressful enough. Enter four dates and numbers, get your last working day, any early-exit shortfall, and a buyout estimate you can take to HR. Free, no sign-up, nothing leaves your browser.</p>
 <section class="card"><div class="grid">
