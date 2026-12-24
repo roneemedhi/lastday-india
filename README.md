@@ -2,8 +2,8 @@
 
 Free notice period and last working day calculator for India.
 
-## Live Production App
-https://lastday.productbyronee.me
+🚀 **Live Interactive Demo:** [Launch App](https://lastday.productbyronee.me)  
+🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
 
 ## Run locally
 `npm test` then `npm start` and open http://localhost:8000
