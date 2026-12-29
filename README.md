@@ -7,6 +7,8 @@ Free notice period and last working day calculator for India, including full and
 
 ![LastDay India notice period and last working day calculator](docs/preview-desktop.jpg)
 
+![Phone preview](docs/preview-phone.jpg)
+
 ## Overview
 
 Free notice period and last working day calculator for India, including full and final settlement timing.
