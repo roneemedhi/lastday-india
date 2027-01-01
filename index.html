@@ -5,37 +5,11 @@
 <meta property="og:type" content="website"><meta property="og:url" content="https://lastday.productbyronee.me/">
 <meta name="theme-color" content="#0f2e3d"><meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='12' width='48' height='44' rx='8' fill='%23fff7ed'/%3E%3Cpath d='M8 24h48' stroke='%23ea580c' stroke-width='7'/%3E%3Ccircle cx='32' cy='42' r='9' fill='%23f59e0b'/%3E%3C/svg%3E">
-<script src="https://auth.productbyronee.me/admin-check.js" defer></script>
-<style>
-/* LastDay India — sunrise / new-chapter calendar identity (original) */
-:root{--bg:#0f2e3d;--card:#173d4f;--text:#fdf6ec;--muted:#b8cdd4;--accent:#f59e0b;--accent-ink:#3b2203;--teal:#2dd4bf;--ok:#7ee2a8;--line:#2b5568;--focus:#2dd4bf}
-body.light{--bg:#fdf3e3;--card:#fffdf7;--text:#17303c;--muted:#5d7280;--accent:#d97706;--accent-ink:#fff;--teal:#0f766e;--ok:#15803d;--line:#ecd9b8}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);line-height:1.55;background:radial-gradient(900px 460px at 50% -12%,rgba(245,158,11,.38),transparent 62%),var(--bg);transition:background .3s,color .3s}
-main{max-width:920px;margin:0 auto;padding:28px 18px 64px}
-.hero{text-align:left;padding:10px 0 4px}.hero-art svg{width:100%;height:auto;display:block;border-radius:24px;box-shadow:0 20px 45px rgba(0,0,0,.22)}
-.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:.75rem;font-weight:800;color:var(--accent)}
-h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.6rem,7vw,4.6rem);letter-spacing:-.035em;line-height:1;margin:.18em 0}
-.sub{color:var(--muted);max-width:640px;font-size:1.08rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;margin:20px 0;box-shadow:0 14px 38px rgba(0,0,0,.16);transition:transform .25s,border-color .25s}
-.card:hover{transform:translateY(-3px);border-color:var(--accent)}
-h2{font-family:Georgia,serif;letter-spacing:-.01em}
-label{display:block;font-weight:650;margin:14px 0 6px}
-input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--text);font-size:16px;font:inherit}
-input:focus{border-color:var(--teal);outline:3px solid rgba(45,212,191,.22)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
-button{background:linear-gradient(135deg,var(--accent),#ea580c);color:var(--accent-ink);border:0;padding:14px 22px;border-radius:999px;font-size:16px;font-weight:800;cursor:pointer;margin:16px 8px 0 0;min-height:50px;transition:transform .18s,filter .18s}
-button:hover{transform:translateY(-2px);filter:brightness(1.07)}button:active{transform:scale(.98)}
-button.ghost{background:transparent;color:var(--text);border:1.5px solid var(--line)}
-.big{font-family:Georgia,serif;font-size:clamp(1.7rem,5vw,2.6rem);font-weight:800;color:var(--ok);line-height:1.15}
-.muted{color:var(--muted);font-size:14px}li{margin:7px 0}a{color:var(--teal);font-weight:700}
-:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media print{button,.hero-art{display:none}body{background:#fff;color:#000}.card{box-shadow:none}}
-</style><style>/*responsive-basics*/html,body{overflow-x:clip}img,video,canvas,svg{max-width:100%}</style>
-<style id="theme-a11y-fix">/* Theme contrast fixes, 30 Dec 2026 */input::placeholder,textarea::placeholder{color:var(--muted,var(--mut,#5b6478));opacity:1}</style>
+<script src="theme.js"></script><link rel="stylesheet" href="src/styles.css"><script src="https://auth.productbyronee.me/admin-check.js" defer></script>
+
+
 </head><body><main>
-<button class="ghost" id="theme" aria-label="Toggle theme">Dark / light</button>
+<button class="ghost theme-toggle" id="themeToggle" type="button" aria-pressed="false">Dark theme</button>
 <header class="hero"><p class="eyebrow">Notice period · India · Free</p>
 <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 880 270" role="img" aria-label="Original illustration of a calendar page at sunrise with a path to a new day">
 <defs><linearGradient id="ldsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde9c8"/><stop offset="1" stop-color="#fff7ed"/></linearGradient></defs>
@@ -55,12 +29,12 @@ button.ghost{background:transparent;color:var(--text);border:1.5px solid var(--l
 <section class="card"><div class="grid">
 <div><label for="res">Resignation date</label><input type="date" id="res"></div>
 <div><label for="notice">Notice period (calendar days)</label><input type="number" id="notice" value="60" min="0" max="365"></div>
-<div><label for="leave">Earned leave HR agreed to adjust (days)</label><input type="number" id="leave" value="0" min="0"></div>
+<div><label for="leave">Earned leave HR agreed to adjust (days)</label><input type="number" id="leave" value="0" min="0" max="365"></div>
 <div><label for="exit">Desired early exit date (optional)</label><input type="date" id="exit"></div>
-<div><label for="gross">Monthly gross pay, for buyout estimate (₹, optional)</label><input type="number" id="gross" placeholder="e.g. 120000"></div>
+<div><label for="gross">Monthly gross pay, for buyout estimate (₹, optional)</label><input type="number" id="gross" placeholder="e.g. 120000" min="0" max="1000000"></div>
 <div><label for="join">New job joining date (optional)</label><input type="date" id="join"></div>
-</div><button id="calc">Calculate my last day</button><button class="ghost" id="share">Share on WhatsApp</button><button class="ghost" onclick="window.print()">Print plan</button>
-<div id="out" aria-live="polite"></div></section>
+</div><button id="calc">Calculate my last day</button><button class="ghost" id="share">Share on WhatsApp</button><button class="ghost" id="printBtn">Print plan</button>
+<p class="muted" id="clamp-note">Notice and leave days are limited to 0 to 365, monthly gross to ₹0 to ₹10,00,000. Numeric inputs are capped at 1,000,000 in code, anything outside the range is limited to it and said in the result.</p><div id="out" aria-live="polite"></div></section>
 <section class="card"><h2>Exit checklist</h2><ul>
 <li>Get the accepted resignation and last working day in writing from HR.</li>
 <li>Confirm leave adjustment and buyout terms before you commit to a joining date.</li>
@@ -69,48 +43,7 @@ button.ghost{background:transparent;color:var(--text);border:1.5px solid var(--l
 <li>Hand over work in writing, it protects your reference.</li></ul>
 <p class="muted">Estimate only. Companies differ on whether the resignation day counts and whether leave can offset notice. Your appointment letter and HR confirmation decide. This tool is not legal or tax advice.</p></section>
 <p class="muted">Free tool. Full executive portfolio: <a href="https://productbyronee.me">productbyronee.me</a></p>
-</main><script src="src/logic.js"></script><script>
-const $=id=>document.getElementById(id);
-document.getElementById('theme').onclick=()=>document.body.classList.toggle('light');
-let lastText='';
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('calc').onclick=()=>{
- const r=LastDayLogic.plan({resignation:$('res').value,noticeDays:$('notice').value,leaveAdjust:$('leave').value,desiredExit:$('exit').value,monthlyGross:$('gross').value,joining:$('join').value});
- if(r.error){$('out').innerHTML='<p>'+esc(r.error)+'</p>';return;}
- const nice=new Date(r.lastWorkingDay+'T00:00:00Z').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
- let h='<p>Your last working day</p><p class="big">'+esc(nice)+'</p>';
- if(r.shortfallDays>0)h+='<p>Early-exit shortfall: <b>'+r.shortfallDays+' days</b>'+(r.buyout?' , estimated buyout <b>₹'+r.buyout.toLocaleString('en-IN')+'</b> (gross/30 per day)':'')+'</p>';
- if(r.gapToJoining!==null)h+='<p>Gap to joining: <b>'+r.gapToJoining+' days</b>'+(r.gapToJoining<0?' , that overlaps your notice, negotiate one of the dates':'')+'</p>';
- $('out').innerHTML=h; lastText='My last working day works out to '+nice+'. Calculated free with LastDay India.';
-};
-$('share').onclick=()=>{ if(!lastText)$('calc').click(); window.open('https://wa.me/?text='+encodeURIComponent(lastText),'_blank'); };
-</script><footer class="rm-footer" style="padding:28px 16px 34px;text-align:center;font-size:.88rem;line-height:1.6;opacity:.85;border-top:1px solid rgba(127,127,127,.25);margin-top:48px">© Ronee Medhi · <a href="https://productbyronee.me/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px">productbyronee.me</a> · <a href="https://www.linkedin.com/in/roneemedhi/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px">LinkedIn</a></footer>
+</main><script src="src/logic.js"></script><footer class="rm-footer">© Ronee Medhi · <a href="https://productbyronee.me/" target="_blank" rel="noopener noreferrer">productbyronee.me</a> · <a href="https://www.linkedin.com/in/roneemedhi/" target="_blank" rel="noopener noreferrer">LinkedIn</a></footer>
 
-<script>
-/* Theme toggle accessibility: expose pressed state (pressed = dark theme active). */
-(function(){
-  var btn=null,tries=0;
-  var timer=setInterval(function(){
-    btn=document.querySelector('#themeBtn,#themeToggle,#theme,.themeBtn,.rail-theme,[aria-label*="theme" i]');
-    if(btn||++tries>40){clearInterval(timer);if(btn)init();}
-  },250);
-  function init(){
-  function isDark(){
-    var h=document.documentElement;
-    if(h.getAttribute('data-theme'))return h.getAttribute('data-theme')==='dark';
-    if(document.body.classList.contains('dark'))return true;
-    if(document.body.classList.contains('light'))return false;
-    var m=getComputedStyle(document.body).backgroundColor.match(/\d+/g);
-    if(!m)return false;
-    var lum=(0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255;
-    return lum<0.35;
-  }
-  function sync(){var b=document.querySelector('#themeBtn,#themeToggle,#theme,.themeBtn,.rail-theme,[aria-label*="theme" i]')||btn;if(b)b.setAttribute('aria-pressed',isDark()?'true':'false');}
-  sync();
-  btn.addEventListener('click',function(){setTimeout(sync,60);});
-  new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class']});
-  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class','data-theme']});
-  }
-})();
-</script>
-</body></html>
+
+<script src="src/logic.js"></script><script src="src/app.js"></script></body></html>

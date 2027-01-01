@@ -1,0 +1,44 @@
+
+/* LastDay India — sunrise / new-chapter calendar identity (original) */
+:root{--bg:#0f2e3d;--card:#173d4f;--text:#fdf6ec;--muted:#b8cdd4;--accent:#f59e0b;--accent-ink:#3b2203;--teal:#2dd4bf;--ok:#7ee2a8;--line:#2b5568;--focus:#2dd4bf}
+[data-theme="light"]{--bg:#fdf3e3;--card:#fffdf7;--text:#17303c;--muted:#5d7280;--accent:#b45309;--accent-ink:#fff7ed;--teal:#0f766e;--ok:#15803d;--line:#ecd9b8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);line-height:1.55;background:radial-gradient(900px 460px at 50% -12%,rgba(245,158,11,.38),transparent 62%),var(--bg);transition:background .3s,color .3s}
+main{max-width:920px;margin:0 auto;padding:28px 18px 64px}
+.hero{text-align:left;padding:10px 0 4px}.hero-art svg{width:100%;height:auto;display:block;border-radius:24px;box-shadow:0 20px 45px rgba(0,0,0,.22)}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:.75rem;font-weight:800;color:var(--accent)}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.6rem,7vw,4.6rem);letter-spacing:-.035em;line-height:1;margin:.18em 0}
+.sub{color:var(--muted);max-width:640px;font-size:1.08rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;margin:20px 0;box-shadow:0 14px 38px rgba(0,0,0,.16);transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+h2{font-family:Georgia,serif;letter-spacing:-.01em}
+label{display:block;font-weight:650;margin:14px 0 6px}
+input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--text);font-size:16px;font:inherit}
+input:focus{border-color:var(--teal);outline:3px solid rgba(45,212,191,.22)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+button{background:linear-gradient(135deg,var(--accent),#ea580c);color:#2b1200;border:0;padding:14px 22px;border-radius:999px;font-size:16px;font-weight:800;cursor:pointer;margin:16px 8px 0 0;min-height:50px;transition:transform .18s,filter .18s}
+button:hover{transform:translateY(-2px);filter:brightness(1.07)}button:active{transform:scale(.98)}
+button.ghost{background:transparent;color:var(--text);border:1.5px solid var(--line)}
+.big{font-family:Georgia,serif;font-size:clamp(1.7rem,5vw,2.6rem);font-weight:800;color:var(--ok);line-height:1.15}
+.muted{color:var(--muted);font-size:14px}li{margin:7px 0}a{color:var(--teal);font-weight:700}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{button,.hero-art{display:none}body{background:#fff;color:#000}.card{box-shadow:none}}
+
+/*responsive-basics*/html,body{overflow-x:clip}img,video,canvas,svg{max-width:100%}
+/* Theme contrast fixes, 30 Dec 2026 */input::placeholder,textarea::placeholder{color:var(--muted,var(--mut,#5b6478));opacity:1}
+html,body{overflow-x:clip}img,video,canvas,svg{max-width:100%}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+.grid>*{min-width:0}input{min-width:0;min-height:48px}
+#theme{min-height:44px;margin-top:0}
+@media(max-width:380px){main{padding:20px 12px 48px}.card{padding:18px}button{width:100%;margin-right:0}}
+
+.rm-footer{padding:28px 16px 34px;text-align:center;font-size:.88rem;line-height:1.6;border-top:1px solid rgba(127,127,127,.35);margin-top:48px}
+.rm-footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.theme-toggle{min-height:44px}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+button{background-color:var(--accent)}body{background-color:var(--bg)}
+
+[data-theme="light"] button{background:linear-gradient(135deg,#b45309,#c2410c);background-color:#b45309;color:#fff}[data-theme="light"] button.ghost{background:transparent;color:var(--text)}

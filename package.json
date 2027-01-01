@@ -1,10 +1,10 @@
 {
   "name": "lastday-india",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Free notice period and last working day calculator for India.",
   "scripts": {
-    "test": "node tests/logic.test.js",
+    "test": "node tests/logic.test.js && node tests/csp-theme-audit.test.mjs",
     "start": "python3 -m http.server 8000"
   }
 }

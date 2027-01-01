@@ -1,0 +1,13 @@
+import assert from "node:assert";
+import { readFileSync, existsSync } from "node:fs";
+const html = readFileSync("index.html","utf8");
+assert.ok(html.includes('<script src="theme.js"></script>'),"external pre-paint theme");
+assert.ok(!/<script(?![^>]*\bsrc=)(?![^>]*type="(?:application\/ld\+json|importmap)")[^>]*>/.test(html),"no inline executable script");
+assert.ok(!/\son\w+=/.test(html),"no inline handlers");
+assert.ok(html.includes('aria-pressed'),"theme toggle aria");
+const headers=readFileSync("_headers","utf8");
+assert.ok(headers.includes("script-src 'self' https://auth.productbyronee.me"),"csp script-src");
+assert.ok(!/script-src[^;]*unsafe-inline/.test(headers),"no unsafe-inline script");
+assert.ok(existsSync("theme.js") && readFileSync("theme.js","utf8").includes("prefers-color-scheme: dark"));
+assert.ok(html.includes('id="clamp-note"') && html.includes("1,000,000"),"clamp explained");
+console.log("lastday-india csp/theme audit tests passed");
